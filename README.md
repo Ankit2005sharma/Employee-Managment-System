@@ -1,4 +1,4 @@
-# 🏢 Nexus EMS - Employee Management System
+EMS - Employee Management System
 
 [![Spring Boot](https://img.shields.io/badge/Spring--Boot-2.7.18-brightgreen?logo=springboot)](https://spring.io/projects/spring-boot)
 [![React](https://img.shields.io/badge/React-18.2.0-blue?logo=react)](https://react.dev/)
