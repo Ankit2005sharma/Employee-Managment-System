@@ -1,0 +1,29 @@
+# Dependencies & Node
+node_modules/
+frontend/node_modules/
+.npm/
+
+# Build & Output
+dist/
+frontend/dist/
+target/
+backend/target/
+
+# Portable Runtimes (Ignored for clean repository size)
+.jdk/
+.maven/
+maven.zip
+jdk.zip
+
+# IDE & OS Files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+*.log
+
+# Environment & Secrets
+.env
+.env.*
+application-local.properties
+application-secret.properties
