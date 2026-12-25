@@ -11,6 +11,15 @@ export const EmployeeCard = ({ employee, onEdit, onDelete }) => {
     }
   };
 
+  const formatStatus = (status) => {
+    switch (status) {
+      case 'ACTIVE': return 'Active';
+      case 'ON_LEAVE': return 'On Leave';
+      case 'INACTIVE': return 'Inactive';
+      default: return status || 'Active';
+    }
+  };
+
   const getInitials = (firstName, lastName) => {
     return `${firstName?.[0] || ''}${lastName?.[0] || ''}`.toUpperCase();
   };
@@ -45,7 +54,7 @@ export const EmployeeCard = ({ employee, onEdit, onDelete }) => {
             </div>
           </div>
           <span className={`badge ${getBadgeClass(employee.status)}`}>
-            {employee.status}
+            {formatStatus(employee.status)}
           </span>
         </div>
 

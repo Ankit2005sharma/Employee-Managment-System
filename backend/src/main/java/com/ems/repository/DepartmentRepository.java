@@ -9,7 +9,11 @@ import java.util.Optional;
 @Repository
 public interface DepartmentRepository extends JpaRepository<Department, Long> {
     Optional<Department> findByName(String name);
+    Optional<Department> findByNameIgnoreCase(String name);
     Optional<Department> findByCode(String code);
+    Optional<Department> findByCodeIgnoreCase(String code);
     boolean existsByName(String name);
+    boolean existsByNameIgnoreCase(String name);
     boolean existsByCode(String code);
+    boolean existsByCodeIgnoreCase(String code);
 }

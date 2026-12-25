@@ -27,6 +27,7 @@
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --radius-xl: 16px;
 
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
@@ -64,6 +65,88 @@ body {
   min-width: 0;
   margin-left: 250px;
   transition: var(--transition-smooth);
+}
+
+.app-container.sidebar-collapsed .main-content {
+  margin-left: 0;
+}
+
+.sidebar {
+  width: 250px;
+  height: 100vh;
+  height: 100dvh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  background-color: #ffffff;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  z-index: 50;
+  transition: transform 0.22s ease-in-out, visibility 0.22s ease-in-out;
+}
+
+.sidebar.is-closed {
+  transform: translateX(-100%);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sidebar-close-btn {
+  display: none;
+}
+
+.sidebar-backdrop {
+  display: none;
+}
+
+/* Native Modal Dialog */
+dialog.ems-modal {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  width: calc(100% - 2rem);
+  max-width: 560px;
+  max-height: 90vh;
+  max-height: 90dvh;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+dialog.ems-modal[open] {
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.2s ease-out;
+}
+
+dialog.ems-modal:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.ems-modal::backdrop {
+  background-color: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.ems-modal-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--bg-surface);
+  flex-shrink: 0;
+}
+
+.ems-modal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1;
 }
 
 .page-wrapper {
@@ -280,5 +363,37 @@ h1, h2, h3, h4 {
 @media (max-width: 1024px) {
   .main-content {
     margin-left: 0;
+  }
+
+  .sidebar {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar-close-btn {
+    display: inline-flex;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 45;
+    animation: fadeIn 0.2s ease-out;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-wrapper {
+    padding: 1.25rem;
+  }
+
+  .top-navbar {
+    padding: 0 1rem !important;
+  }
+
+  .navbar-user-text {
+    display: none;
   }
 }

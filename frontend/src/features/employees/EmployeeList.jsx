@@ -17,22 +17,47 @@ export const EmployeeList = ({
 }) => {
   const [viewMode, setViewMode] = useState('grid');
 
+  const formatStatus = (status) => {
+    switch (status) {
+      case 'ACTIVE': return 'Active';
+      case 'ON_LEAVE': return 'On Leave';
+      case 'INACTIVE': return 'Inactive';
+      default: return status || 'Active';
+    }
+  };
+
+  const escapeCsvCell = (value) => {
+    const str = value == null ? '' : String(value);
+    return `"${str.replace(/"/g, '""')}"`;
+  };
+
   const exportCSV = () => {
     if (employees.length === 0) return;
 
-    const headers = ['ID,First Name,Last Name,Email,Phone,Role,Department,Salary,Status,Join Date'];
-    const rows = employees.map(e => 
-      `${e.id},"${e.firstName}","${e.lastName}","${e.email}","${e.phone || ''}","${e.role}","${e.departmentName || ''}",${e.salary},${e.status},${e.joinDate || ''}`
-    );
+    const headers = 'ID,First Name,Last Name,Email,Phone,Role,Department,Salary,Status,Join Date';
+    const rows = employees.map((e) => [
+      e.id,
+      escapeCsvCell(e.firstName),
+      escapeCsvCell(e.lastName),
+      escapeCsvCell(e.email),
+      escapeCsvCell(e.phone || ''),
+      escapeCsvCell(e.role),
+      escapeCsvCell(e.departmentName || ''),
+      e.salary ?? 0,
+      escapeCsvCell(e.status),
+      escapeCsvCell(e.joinDate || '')
+    ].join(','));
 
-    const csvContent = 'data:text/csv;charset=utf-8,' + [headers, ...rows].join('\n');
-    const encodedUri = encodeURI(csvContent);
+    const csvString = [headers, ...rows].join('\n');
+    const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
-    link.setAttribute('href', encodedUri);
+    link.setAttribute('href', url);
     link.setAttribute('download', `EMS_Employees_${new Date().toISOString().slice(0, 10)}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   return (
@@ -56,6 +81,7 @@ export const EmployeeList = ({
 
           <div style={{ display: 'flex', gap: '0.5rem' }}>
             <select
+              aria-label="Filter by Department"
               value={selectedDept}
               onChange={(e) => setSelectedDept(e.target.value)}
               className="form-control"
@@ -68,15 +94,16 @@ export const EmployeeList = ({
             </select>
 
             <select
+              aria-label="Filter by Status"
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
               className="form-control"
               style={{ minWidth: '120px' }}
             >
               <option value="ALL">All Status</option>
-              <option value="ACTIVE">ACTIVE</option>
-              <option value="ON_LEAVE">ON_LEAVE</option>
-              <option value="INACTIVE">INACTIVE</option>
+              <option value="ACTIVE">Active</option>
+              <option value="ON_LEAVE">On Leave</option>
+              <option value="INACTIVE">Inactive</option>
             </select>
           </div>
         </div>
@@ -182,7 +209,7 @@ export const EmployeeList = ({
                   <td>{employee.departmentName || 'N/A'}</td>
                   <td>
                     <span className={`badge ${employee.status === 'ACTIVE' ? 'badge-active' : employee.status === 'ON_LEAVE' ? 'badge-on-leave' : 'badge-inactive'}`}>
-                      {employee.status}
+                      {formatStatus(employee.status)}
                     </span>
                   </td>
                   <td style={{ fontWeight: 700 }}>

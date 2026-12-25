@@ -1,5 +1,6 @@
 package com.ems.dto;
 
+import javax.validation.constraints.DecimalMin;
 import javax.validation.constraints.Email;
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
@@ -29,6 +30,7 @@ public class EmployeeDto {
     private String departmentName;
 
     @NotNull(message = "Salary is required")
+    @DecimalMin(value = "0.0", inclusive = true, message = "Salary must be zero or positive")
     private BigDecimal salary;
 
     private String status; // ACTIVE, INACTIVE, ON_LEAVE

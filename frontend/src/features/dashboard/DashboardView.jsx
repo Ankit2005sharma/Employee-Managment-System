@@ -113,7 +113,7 @@ export const DashboardView = ({ stats, employees, onNavigate }) => {
               {formattedPayroll}
             </div>
             <p style={{ fontSize: '0.775rem', color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
-              Total monthly base salary investment across active staff.
+              Total annual base salary investment across all staff.
             </p>
           </div>
 

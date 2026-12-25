@@ -14,6 +14,8 @@ export const EmployeeFormModal = ({ isOpen, onClose, onSubmit, initialData, depa
   });
 
   useEffect(() => {
+    if (!isOpen) return;
+
     if (initialData) {
       setFormData({
         firstName: initialData.firstName || '',
@@ -22,7 +24,7 @@ export const EmployeeFormModal = ({ isOpen, onClose, onSubmit, initialData, depa
         phone: initialData.phone || '',
         role: initialData.role || '',
         departmentName: initialData.departmentName || '',
-        salary: initialData.salary || '',
+        salary: initialData.salary ?? '',
         status: initialData.status || 'ACTIVE'
       });
     } else {
@@ -37,7 +39,9 @@ export const EmployeeFormModal = ({ isOpen, onClose, onSubmit, initialData, depa
         status: 'ACTIVE'
       });
     }
-  }, [initialData, isOpen, departments]);
+    // Only reset form fields when opening modal or changing target employee
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialData, isOpen]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -46,9 +50,10 @@ export const EmployeeFormModal = ({ isOpen, onClose, onSubmit, initialData, depa
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const parsedSalary = Number.parseFloat(formData.salary);
     onSubmit({
       ...formData,
-      salary: parseFloat(formData.salary) || 0
+      salary: Number.isNaN(parsedSalary) ? 0 : parsedSalary
     });
   };
 
@@ -61,11 +66,13 @@ export const EmployeeFormModal = ({ isOpen, onClose, onSubmit, initialData, depa
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
           <div className="input-group">
-            <label className="input-label">First Name *</label>
+            <label htmlFor="emp-firstName" className="input-label">First Name *</label>
             <input
+              id="emp-firstName"
               type="text"
               name="firstName"
               required
+              autoFocus
               value={formData.firstName}
               onChange={handleChange}
               placeholder="e.g. Alex"
@@ -73,8 +80,9 @@ export const EmployeeFormModal = ({ isOpen, onClose, onSubmit, initialData, depa
             />
           </div>
           <div className="input-group">
-            <label className="input-label">Last Name *</label>
+            <label htmlFor="emp-lastName" className="input-label">Last Name *</label>
             <input
+              id="emp-lastName"
               type="text"
               name="lastName"
               required
@@ -88,8 +96,9 @@ export const EmployeeFormModal = ({ isOpen, onClose, onSubmit, initialData, depa
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
           <div className="input-group">
-            <label className="input-label">Email Address *</label>
+            <label htmlFor="emp-email" className="input-label">Email Address *</label>
             <input
+              id="emp-email"
               type="email"
               name="email"
               required
@@ -100,8 +109,9 @@ export const EmployeeFormModal = ({ isOpen, onClose, onSubmit, initialData, depa
             />
           </div>
           <div className="input-group">
-            <label className="input-label">Phone Number</label>
+            <label htmlFor="emp-phone" className="input-label">Phone Number</label>
             <input
+              id="emp-phone"
               type="text"
               name="phone"
               value={formData.phone}
@@ -114,8 +124,9 @@ export const EmployeeFormModal = ({ isOpen, onClose, onSubmit, initialData, depa
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
           <div className="input-group">
-            <label className="input-label">Job Title / Role *</label>
+            <label htmlFor="emp-role" className="input-label">Job Title / Role *</label>
             <input
+              id="emp-role"
               type="text"
               name="role"
               required
@@ -126,15 +137,18 @@ export const EmployeeFormModal = ({ isOpen, onClose, onSubmit, initialData, depa
             />
           </div>
           <div className="input-group">
-            <label className="input-label">Department *</label>
+            <label htmlFor="emp-departmentName" className="input-label">Department *</label>
             <select
+              id="emp-departmentName"
               name="departmentName"
               required
               value={formData.departmentName}
               onChange={handleChange}
               className="form-control"
             >
-              <option value="" disabled>Select Department</option>
+              <option value="" disabled>
+                {departments.length === 0 ? 'Create a department first' : 'Select Department'}
+              </option>
               {departments.map((dept) => (
                 <option key={dept.id} value={dept.name}>
                   {dept.name}
@@ -146,8 +160,9 @@ export const EmployeeFormModal = ({ isOpen, onClose, onSubmit, initialData, depa
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
           <div className="input-group">
-            <label className="input-label">Annual Salary ($) *</label>
+            <label htmlFor="emp-salary" className="input-label">Annual Salary ($) *</label>
             <input
+              id="emp-salary"
               type="number"
               name="salary"
               required
@@ -160,16 +175,17 @@ export const EmployeeFormModal = ({ isOpen, onClose, onSubmit, initialData, depa
             />
           </div>
           <div className="input-group">
-            <label className="input-label">Status</label>
+            <label htmlFor="emp-status" className="input-label">Status</label>
             <select
+              id="emp-status"
               name="status"
               value={formData.status}
               onChange={handleChange}
               className="form-control"
             >
-              <option value="ACTIVE">ACTIVE</option>
-              <option value="ON_LEAVE">ON_LEAVE</option>
-              <option value="INACTIVE">INACTIVE</option>
+              <option value="ACTIVE">Active</option>
+              <option value="ON_LEAVE">On Leave</option>
+              <option value="INACTIVE">Inactive</option>
             </select>
           </div>
         </div>

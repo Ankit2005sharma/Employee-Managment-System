@@ -12,7 +12,7 @@ A full-stack, enterprise-grade **Employee Management System (EMS)** designed for
 
 ## ✨ Features
 
-- 📊 **Executive Overview Dashboard**: Real-time stats calculation (Total Headcount, Active Rate, Monthly Payroll expenditure, Department distribution).
+- 📊 **Executive Overview Dashboard**: Real-time stats calculation (Total Headcount, Active Rate, Annual Payroll expenditure, Department distribution).
 - 👥 **Employee Directory**:
   - **CRUD Operations**: Add, view, edit, and delete employee records.
   - **Live Search**: Instant keyword search across employee name, email, and job roles.

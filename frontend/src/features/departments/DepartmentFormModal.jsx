@@ -9,6 +9,8 @@ export const DepartmentFormModal = ({ isOpen, onClose, onSubmit, initialData }) 
   });
 
   useEffect(() => {
+    if (!isOpen) return;
+
     if (initialData) {
       setFormData({
         name: initialData.name || '',
@@ -26,12 +28,19 @@ export const DepartmentFormModal = ({ isOpen, onClose, onSubmit, initialData }) 
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({
+      ...prev,
+      [name]: name === 'code' ? value.toUpperCase() : value
+    }));
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSubmit(formData);
+    onSubmit({
+      name: formData.name.trim(),
+      code: formData.code.trim().toUpperCase(),
+      description: formData.description.trim()
+    });
   };
 
   return (
@@ -42,11 +51,13 @@ export const DepartmentFormModal = ({ isOpen, onClose, onSubmit, initialData }) 
     >
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
         <div className="input-group">
-          <label className="input-label">Department Name *</label>
+          <label htmlFor="dept-name" className="input-label">Department Name *</label>
           <input
+            id="dept-name"
             type="text"
             name="name"
             required
+            autoFocus
             value={formData.name}
             onChange={handleChange}
             placeholder="e.g. Engineering"
@@ -55,8 +66,9 @@ export const DepartmentFormModal = ({ isOpen, onClose, onSubmit, initialData }) 
         </div>
 
         <div className="input-group">
-          <label className="input-label">Department Code *</label>
+          <label htmlFor="dept-code" className="input-label">Department Code *</label>
           <input
+            id="dept-code"
             type="text"
             name="code"
             required
@@ -69,8 +81,9 @@ export const DepartmentFormModal = ({ isOpen, onClose, onSubmit, initialData }) 
         </div>
 
         <div className="input-group">
-          <label className="input-label">Description</label>
+          <label htmlFor="dept-description" className="input-label">Description</label>
           <textarea
+            id="dept-description"
             name="description"
             rows="3"
             value={formData.description}
